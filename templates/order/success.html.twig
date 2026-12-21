@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}Commande confirmée{% endblock %}
+
+{% block body %}
+<div class="form-container">
+    <h2>Merci pour votre commande !</h2>
+    <p>Votre commande #{{ order.id }} a bien été payée.</p>
+    <a href="{{ path('app_home') }}" class="btn">Retour à l'accueil</a>
+</div>
+{% endblock %}

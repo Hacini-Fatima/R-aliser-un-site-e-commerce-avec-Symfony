@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
+    # Variables globales accessibles dans tous les templates Twig
+    globals:
+        stripe_public_key: '%stripe_public_key%'
 
 when@test:
     twig:

@@ -12,6 +12,7 @@
         "doctrine/orm": "^3.8",
         "phpdocumentor/reflection-docblock": "^6.0",
         "phpstan/phpdoc-parser": "^2.6",
+        "stripe/stripe-php": "^24.0",
         "symfony/asset": "8.2.*",
         "symfony/asset-mapper": "8.2.*",
         "symfony/console": "8.2.*",
@@ -41,10 +42,13 @@
         "symfony/validator": "8.2.*",
         "symfony/web-link": "8.2.*",
         "symfony/yaml": "8.2.*",
+        "symfonycasts/verify-email-bundle": "^1.19",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
+        "code-lts/doctum": "^5.6",
+        "doctrine/doctrine-fixtures-bundle": "^4.3",
         "phpunit/phpunit": "^13.5",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",
@@ -95,6 +99,10 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "start": [
+            "@php bin/phpunit",
+            "symfony server:start"
         ]
     },
     "conflict": {

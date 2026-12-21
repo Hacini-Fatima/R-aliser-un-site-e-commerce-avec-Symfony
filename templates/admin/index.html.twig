@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block title %}Back-Office - Stubborn{% endblock %}
+
+{% block body %}
+<div class="admin-container">
+    <h1>Back-Office</h1>
+
+    {# Formulaire d'ajout #}
+    <form method="post" action="{{ path('app_admin_new') }}" class="admin-form add-form">
+        <input type="text" name="name" placeholder="Nom" required>
+        <input type="number" name="price" placeholder="Prix (centimes)" required>
+        <input type="text" name="image" placeholder="Image">
+        <label><input type="checkbox" name="featured"> En avant</label>
+        <input type="number" name="stockXS" placeholder="XS" value="2">
+        <input type="number" name="stockS" placeholder="S" value="2">
+        <input type="number" name="stockM" placeholder="M" value="2">
+        <input type="number" name="stockL" placeholder="L" value="2">
+        <input type="number" name="stockXL" placeholder="XL" value="2">
+        <button type="submit" class="btn">AJOUTER</button>
+    </form>
+
+    {# Liste des produits #}
+    {% for p in products %}
+        <div class="admin-item">
+            <img src="{{ asset('images/' ~ p.image) }}" alt="{{ p.name }}" class="cart-image">
+            <form method="post" action="{{ path('app_admin_edit', {id: p.id}) }}" class="admin-form">
+                <input type="text" name="name" value="{{ p.name }}">
+                <input type="number" name="price" value="{{ p.price }}">
+                <input type="text" name="image" value="{{ p.image }}">
+                <label><input type="checkbox" name="featured" {{ p.featured ? 'checked' }}> En avant</label>
+                <input type="number" name="stockXS" value="{{ p.stockXS }}">
+                <input type="number" name="stockS" value="{{ p.stockS }}">
+                <input type="number" name="stockM" value="{{ p.stockM }}">
+                <input type="number" name="stockL" value="{{ p.stockL }}">
+                <input type="number" name="stockXL" value="{{ p.stockXL }}">
+                <button type="submit" class="btn">MODIFIER</button>
+            </form>
+            <form method="post" action="{{ path('app_admin_delete', {id: p.id}) }}">
+                <button type="submit" class="btn btn-delete">SUPPRIMER</button>
+            </form>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

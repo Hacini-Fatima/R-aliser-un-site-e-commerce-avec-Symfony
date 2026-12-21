@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Boutique - Stubborn{% endblock %}
+
+{% block body %}
+<div class="shop-layout">
+    <aside class="filters">
+        <h3>Fourchette de prix</h3>
+        <a href="{{ path('app_products', {min: 10, max: 29}) }}">10 à 29 €</a>
+        <a href="{{ path('app_products', {min: 29, max: 35}) }}">29 à 35 €</a>
+        <a href="{{ path('app_products', {min: 35, max: 50}) }}">35 à 50 €</a>
+        <a href="{{ path('app_products') }}">Tous</a>
+    </aside>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <img src="{{ asset('images/' ~ product.image) }}" alt="{{ product.name }}" class="product-image">
+                <p><strong>Nom :</strong> {{ product.name }}</p>
+                <p><strong>Prix :</strong> {{ (product.price / 100)|number_format(2, ',', ' ') }} €</p>
+                <a href="{{ path('app_product_show', {id: product.id}) }}" class="btn">VOIR</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

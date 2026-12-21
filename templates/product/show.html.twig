@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ product.name }} - Stubborn{% endblock %}
+
+{% block body %}
+<div class="product-detail">
+    <img src="{{ asset('images/' ~ product.image) }}" alt="{{ product.name }}" class="product-image-large">
+    <div class="product-detail-info">
+        <p><strong>Nom :</strong> {{ product.name }}</p>
+        <p><strong>Prix :</strong> {{ (product.price / 100)|number_format(2, ',', ' ') }} €</p>
+
+        <form method="post" action="{{ path('app_cart_add', {id: product.id}) }}">
+            <label>Taille :</label>
+            <select name="size" required>
+                {% for size in ['XS','S','M','L','XL'] %}
+                    <option value="{{ size }}">{{ size }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn">Ajouter au panier</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

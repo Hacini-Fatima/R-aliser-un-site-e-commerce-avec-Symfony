@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+{% block title %}Accueil - Stubborn{% endblock %}
+
+{% block body %}
+<section class="product-grid">
+    {% for product in featuredProducts %}
+        <div class="product-card">
+            <img src="{{ asset('images/' ~ product.image) }}" alt="{{ product.name }}" class="product-image">
+            <p><strong>Nom :</strong> {{ product.name }}</p>
+            <p><strong>Prix :</strong> {{ (product.price / 100)|number_format(2, ',', ' ') }} €</p>
+            {% if app.user %}
+                <a href="{{ path('app_product_show', {id: product.id}) }}" class="btn">VOIR</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+
+<section class="company-info">
+    <h2>Informations de la société</h2>
+    <p>Stubborn - Piccadilly Circus, London W1J 0DA, Royaume-Uni</p>
+    <p>Contact : stubborn@blabla.com</p>
+</section>
+{% endblock %}
