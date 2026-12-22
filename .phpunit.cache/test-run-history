@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"App\\Tests\\Unit\\CartServiceTest::testAddIncrementsQuantity":0.047,"App\\Tests\\Unit\\CartServiceTest::testRemoveItem":0,"App\\Tests\\Unit\\CartServiceTest::testTotalCalculation":0.005,"App\\Tests\\Unit\\StripeServiceTest::testStripeServiceIsDeclared":0,"App\\Tests\\Unit\\StripeServiceTest::testAmountIsInCents":0}}
