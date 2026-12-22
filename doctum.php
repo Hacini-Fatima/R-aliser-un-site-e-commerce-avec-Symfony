@@ -10,6 +10,4 @@ $iterator = Finder::create()
 
 return new Doctum($iterator, [
     'title' => 'Stubborn E-commerce',
-    'build_dir' => __DIR__ . '/docs',
-    'cache_dir' => __DIR__ . '/.doctum.cache',
 ]);
